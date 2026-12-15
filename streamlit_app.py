@@ -313,42 +313,49 @@ elif page == "Water Conservation":
     )
 
     
+
 elif page == "Eco Dashboard":
-    st.header("📊 Eco Dashboard")
-    st.write("Explore environmental trends and activities.")
+    st.header("🌍 EcoSphere AI Impact Dashboard")
+    st.write("Explore environmental awareness indicators.")
 
     col1, col2, col3 = st.columns(3)
-    col1.metric("Features", "6")
-    col2.metric("Focus", "Sustainability")
-    col3.metric("Mission", "Protect Earth")
 
-    st.subheader("♻️ Monthly Recycling Statistics")
+    col1.metric("Focus Areas", "4")
+    col2.metric("Eco Tools", "6")
+    col3.metric("Mission", "Greener Planet")
 
-    recycling = pd.DataFrame({
-        "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-        "Recycling (kg)": [10, 14, 13, 18, 22, 25]
-    }).set_index("Month")
+    st.subheader("🌱 Environmental Focus")
 
-    st.bar_chart(recycling)
+    focus_data = {
+        "Area": [
+            "Waste Management",
+            "Water Conservation",
+            "Carbon Awareness",
+            "Biodiversity"
+        ],
+        "Educational Progress (%)": [85, 75, 80, 90]
+    }
 
-    st.subheader("💧 Water Conservation Trends")
-
-    water = pd.DataFrame({
-        "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-        "Water saved (litres)": [20, 24, 28, 30, 35, 40]
-    }).set_index("Month")
-
-    st.line_chart(water)
-
-    st.subheader("🌱 Environmental Priorities")
-
-    st.progress(100, text="Water conservation module")
-    st.progress(100, text="Waste guidance module")
-    st.progress(100, text="Biodiversity information module")
-
-    st.info(
-        "Chart values are illustrative sample data, "
-        "not real environmental measurements."
+    st.bar_chart(
+        focus_data,
+        x="Area",
+        y="Educational Progress (%)"
     )
 
-    
+    st.subheader("♻️ Explore Your Eco Actions")
+
+    actions = [
+        "Separate recyclable waste.",
+        "Save water every day.",
+        "Choose lower-emission transport where practical.",
+        "Protect trees and wildlife."
+    ]
+
+    for action in actions:
+        st.write("✅ " + action)
+
+    st.caption(
+        "Progress percentages are illustrative demonstration values, "
+        "not measured environmental impact."
+    )
+
