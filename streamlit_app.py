@@ -221,20 +221,51 @@ elif page == "Trees & Biodiversity":
         "- Support local wildlife."
     )
 
+
 elif page == "Water Conservation":
     st.header("💧 Water Conservation")
+    st.write("Explore simple ways to reduce water waste.")
+
+    st.subheader("Daily Water Saving Calculator")
+
+    people = st.number_input(
+        "Number of people in your household",
+        min_value=1,
+        max_value=20,
+        value=4
+    )
+
+    saving = st.number_input(
+        "Estimated litres saved per person daily",
+        min_value=0,
+        max_value=100,
+        value=10
+    )
+
+    if st.button("Calculate Water Savings"):
+        daily = people * saving
+        monthly = daily * 30
+
+        st.metric("Daily water saved", f"{daily} litres")
+        st.metric("Monthly water saved", f"{monthly} litres")
+
+    st.subheader("💡 Water Saving Tips")
 
     tips = [
-        "Turn off taps when brushing your teeth.",
-        "Repair leaking taps and pipes.",
-        "Collect rainwater where permitted.",
-        "Use water-efficient appliances.",
-        "Water plants during cooler parts of the day.",
-        "Reuse suitable household water for gardening."
+        "Turn off taps while brushing your teeth.",
+        "Fix leaking taps and pipes.",
+        "Use a bucket instead of a long shower where practical.",
+        "Collect rainwater where permitted and suitable.",
+        "Reuse suitable household water for plants.",
+        "Water plants during cooler parts of the day."
     ]
 
     for tip in tips:
-        st.write("💧 " + tip)
+        st.write("✅ " + tip)
+
+    st.caption(
+        "Savings are estimates based on the values you enter."
+    )
 
     
 elif page == "Eco Dashboard":
