@@ -1,5 +1,6 @@
 
 import streamlit as st
+import pandas as pd
 
 st.set_page_config(
     page_title="EcoSphere AI",
@@ -170,7 +171,45 @@ elif page == "Water Conservation":
     for tip in tips:
         st.write("💧 " + tip)
 
+    
 elif page == "Eco Dashboard":
+    st.header("📊 Eco Dashboard")
+    st.write("Explore environmental trends and activities.")
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Features", "6")
+    col2.metric("Focus", "Sustainability")
+    col3.metric("Mission", "Protect Earth")
+
+    st.subheader("♻️ Monthly Recycling Statistics")
+
+    recycling = pd.DataFrame({
+        "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        "Recycling (kg)": [10, 14, 13, 18, 22, 25]
+    }).set_index("Month")
+
+    st.bar_chart(recycling)
+
+    st.subheader("💧 Water Conservation Trends")
+
+    water = pd.DataFrame({
+        "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        "Water saved (litres)": [20, 24, 28, 30, 35, 40]
+    }).set_index("Month")
+
+    st.line_chart(water)
+
+    st.subheader("🌱 Environmental Priorities")
+
+    st.progress(100, text="Water conservation module")
+    st.progress(100, text="Waste guidance module")
+    st.progress(100, text="Biodiversity information module")
+
+    st.info(
+        "Chart values are illustrative sample data, "
+        "not real environmental measurements."
+    )
+
     st.header("📊 Eco Dashboard")
 
     st.write("Explore environmental facts and project goals.")
