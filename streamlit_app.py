@@ -60,30 +60,52 @@ if page == "Home":
     st.success("Small actions can create a big difference!")
     st.info("Explore the menu to discover all six features.")
 
+
 elif page == "AI Eco Assistant":
-    st.header("🤖 AI Eco Assistant")
-    st.write("Ask an environmental question.")
+    st.header("🌍 EcoSphere AI Assistant")
+    st.write("Ask questions about protecting our planet!")
 
-    question = st.text_input("Enter your question")
+    question = st.text_input(
+        "Enter your environmental question:"
+    )
 
-    if st.button("Get Answer"):
+    if st.button("Get Eco Answer"):
         q = question.lower()
 
-        if any(word in q for word in ["water", "save water"]):
-            answer = "Turn off taps when not in use, fix leaks and collect rainwater."
-        elif any(word in q for word in ["plastic", "waste"]):
-            answer = "Reduce single-use plastic and separate recyclable materials."
-        elif any(word in q for word in ["tree", "forest"]):
-            answer = "Trees absorb carbon dioxide and provide habitats for wildlife."
-        elif any(word in q for word in ["climate", "global warming"]):
-            answer = "Climate change is a long-term change in Earth's climate. Saving energy and reducing emissions can help."
-        elif any(word in q for word in ["energy", "electricity"]):
-            answer = "Switch off unused lights and choose energy-efficient appliances."
-        else:
-            answer = "Try reducing waste, conserving water and choosing sustainable habits."
+        answers = {
+            "plastic": "Reduce single-use plastic. Carry reusable bags and bottles, and follow local recycling rules.",
+            "water": "Save water by fixing leaks, turning off taps when not needed, and collecting rainwater where suitable.",
+            "trees": "Trees support biodiversity, absorb carbon dioxide, and provide habitats. Protect existing trees and plant suitable native species.",
+            "climate": "Climate change is driven mainly by greenhouse gas emissions. Saving energy and choosing lower-emission transport can help.",
+            "pollution": "Reduce pollution by avoiding litter, using public transport where practical, and disposing of waste correctly.",
+            "recycling": "Separate recyclable materials, keep them clean and dry, and follow your local recycling guidelines.",
+            "energy": "Switch off unused lights and devices, use efficient appliances, and make the most of natural light.",
+            "biodiversity": "Protect habitats, grow native plants, avoid disturbing wildlife, and reduce harmful pollution.",
+            "compost": "Composting suitable food scraps and garden waste can reduce landfill waste and improve soil."
+        }
 
-        st.success(answer)
-        st.caption("EcoSphere knowledge assistant — not a live AI model.")
+        if not question.strip():
+            st.warning("Please enter a question first.")
+        else:
+            found = False
+
+            for keyword, answer in answers.items():
+                if keyword in q:
+                    st.success(answer)
+                    found = True
+                    break
+
+            if not found:
+                st.info(
+                    "I don't have a prepared answer for that yet. "
+                    "Try asking about plastic, water, trees, climate, "
+                    "pollution, recycling, energy, biodiversity, or compost."
+                )
+
+    st.caption(
+        "EcoSphere AI currently uses a prepared environmental knowledge base, "
+        "not a live AI model."
+    )
 
 
 elif page == "Waste Classifier":
@@ -233,22 +255,4 @@ elif page == "Eco Dashboard":
         "not real environmental measurements."
     )
 
-    st.header("📊 Eco Dashboard")
-
-    st.write("Explore environmental facts and project goals.")
-
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Features", "6")
-    col2.metric("Focus", "Sustainability")
-    col3.metric("Mission", "Protect Earth")
-
-    st.subheader("Our environmental priorities")
-
-    st.progress(100, text="Water conservation module")
-    st.progress(100, text="Waste guidance module")
-    st.progress(100, text="Biodiversity information module")
-
-    st.info("These indicators represent available project modules, not measured environmental impact.")
-
-st.divider()
-st.caption("🌍 EcoSphere AI | Smart AI for a Greener Planet")
+    
