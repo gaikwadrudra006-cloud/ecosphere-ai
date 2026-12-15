@@ -153,32 +153,44 @@ elif page == "Waste Classifier":
         )
 
 
+
 elif page == "Carbon Calculator":
     st.header("🌱 Carbon Footprint Calculator")
-    st.write("A simple illustrative travel emissions estimate.")
+    st.write("Estimate emissions from your daily travel.")
 
     distance = st.number_input(
-        "Travel distance per week (km)",
+        "Distance travelled (km)",
         min_value=0.0,
-        value=50.0
+        max_value=1000.0,
+        value=10.0
     )
 
     transport = st.selectbox(
-        "Transport type",
-        ["Car", "Bus", "Motorcycle", "Train"]
+        "Choose your transport",
+        ["Car", "Motorbike", "Bus", "Train", "Bicycle / Walking"]
     )
 
-    factors = {
-        "Car": 0.20,
+    emission_factors = {
+        "Car": 0.17,
+        "Motorbike": 0.10,
         "Bus": 0.08,
-        "Motorcycle": 0.10,
-        "Train": 0.04
+        "Train": 0.04,
+        "Bicycle / Walking": 0.0
     }
 
-    if st.button("Calculate Footprint"):
-        weekly = distance * factors[transport]
-        st.metric("Estimated weekly emissions", f"{weekly:.2f} kg CO₂")
-        st.info("Illustrative estimates only. Actual emissions vary by vehicle, fuel and occupancy.")
+    if st.button("Calculate Travel Emissions"):
+        emissions = distance * emission_factors[transport]
+
+        st.metric(
+            "Estimated CO₂ emissions",
+            f"{emissions:.2f} kg"
+        )
+
+        st.caption(
+            "Illustrative estimates only. Actual emissions vary "
+            "by vehicle, fuel, occupancy and electricity source."
+        )
+
 
 elif page == "Trees & Biodiversity":
     st.header("🌳 Trees & Biodiversity")
