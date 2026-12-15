@@ -85,28 +85,51 @@ elif page == "AI Eco Assistant":
         st.success(answer)
         st.caption("EcoSphere knowledge assistant — not a live AI model.")
 
-elif page == "Waste Classifier":
-    st.header("♻️ Waste Classifier")
-    st.write("Select an item to see general disposal guidance.")
 
-    waste = st.selectbox(
-        "Choose a waste item",
-        ["Paper", "Plastic bottle", "Glass bottle",
-         "Food scraps", "Metal can", "Battery", "Electronic waste"]
+elif page == "Waste Classifier":
+    st.header("♻️ Smart Waste Recognition")
+    st.write("Upload a photo and select the material for recycling guidance.")
+
+    uploaded_file = st.file_uploader(
+        "Upload a waste image",
+        type=["jpg", "jpeg", "png"]
     )
 
-    guidance = {
-        "Paper": "Keep clean and dry. Put in paper recycling where accepted.",
-        "Plastic bottle": "Empty it and check local plastic recycling rules.",
-        "Glass bottle": "Separate it and use an approved glass collection point.",
-        "Food scraps": "Consider composting suitable food scraps.",
-        "Metal can": "Empty and rinse before recycling where accepted.",
-        "Battery": "Take to an authorized battery collection point.",
-        "Electronic waste": "Use an authorized e-waste collection centre."
-    }
+    if uploaded_file:
+        st.image(
+            uploaded_file,
+            caption="Uploaded waste image",
+            use_container_width=True
+        )
 
-    if st.button("Classify Waste"):
-        st.success(guidance[waste])
+        waste_type = st.selectbox(
+            "Choose the material visible in your image",
+            [
+                "Plastic",
+                "Paper",
+                "Glass",
+                "Metal",
+                "Organic waste",
+                "Electronic waste"
+            ]
+        )
+
+        guidance = {
+            "Plastic": "Check the recycling symbol and local collection rules.",
+            "Paper": "Keep clean and dry before recycling.",
+            "Glass": "Use an approved glass recycling collection point.",
+            "Metal": "Empty and rinse metal containers before recycling.",
+            "Organic waste": "Consider composting suitable organic material.",
+            "Electronic waste": "Use an authorized e-waste collection centre."
+        }
+
+        if st.button("Get Recycling Guidance"):
+            st.success(guidance[waste_type])
+
+        st.caption(
+            "This prototype does not automatically identify image contents."
+        )
+
 
 elif page == "Carbon Calculator":
     st.header("🌱 Carbon Footprint Calculator")
