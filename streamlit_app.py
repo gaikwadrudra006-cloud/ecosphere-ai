@@ -192,26 +192,34 @@ elif page == "Carbon Calculator":
         )
 
 
+
 elif page == "Trees & Biodiversity":
     st.header("🌳 Trees & Biodiversity")
+    st.write("Explore trees and their environmental benefits.")
 
-    tree = st.selectbox(
-        "Explore a tree",
-        ["Neem", "Banyan", "Peepal", "Mango", "Teak"]
-    )
-
-    trees = {
-        "Neem": "Known for its traditional uses and drought tolerance.",
-        "Banyan": "Provides shade and habitat for many organisms.",
-        "Peepal": "Supports birds, insects and other wildlife.",
-        "Mango": "A fruit tree that provides food and habitat.",
-        "Teak": "A tropical tree valued for its durable timber."
+    tree_info = {
+        "Neem": "Neem is a hardy tree valued for shade and its traditional uses.",
+        "Banyan": "Banyan trees provide shelter and food for many birds and animals.",
+        "Peepal": "Peepal trees support urban biodiversity and provide shade.",
+        "Mango": "Mango trees provide fruit, shade and habitat for wildlife.",
+        "Arjun": "Arjun is a native Indian tree often found near rivers."
     }
 
-    st.success(trees[tree])
+    selected_tree = st.selectbox(
+        "Choose a tree",
+        list(tree_info.keys())
+    )
 
-    st.subheader("Why biodiversity matters")
-    st.write("Healthy ecosystems support food webs, clean water and ecological balance.")
+    st.subheader("🌿 About " + selected_tree)
+    st.info(tree_info[selected_tree])
+
+    st.subheader("How can we protect biodiversity?")
+    st.markdown(
+        "- Plant suitable native species.\n"
+        "- Protect existing trees and habitats.\n"
+        "- Avoid littering and pollution.\n"
+        "- Support local wildlife."
+    )
 
 elif page == "Water Conservation":
     st.header("💧 Water Conservation")
