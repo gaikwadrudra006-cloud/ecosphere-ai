@@ -48,17 +48,62 @@ page = st.sidebar.radio(
     ]
 )
 
+
 if page == "Home":
-    st.header("Welcome to EcoSphere AI!")
-    st.write("Your digital companion for a sustainable future.")
+    st.markdown(
+        """
+        <div style="
+            background: linear-gradient(120deg, #064e3b, #16a34a);
+            padding: 35px;
+            border-radius: 18px;
+            color: white;
+            text-align: center;
+        ">
+            <h1>🌍 Welcome to EcoSphere AI</h1>
+            <h3>Smart AI for a Greener Planet</h3>
+            <p>Explore technology-powered ideas for a sustainable future.</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.write("")
+    st.subheader("🌱 Our Mission")
+    st.write(
+        "EcoSphere AI encourages responsible environmental habits "
+        "through educational tools for waste management, carbon "
+        "awareness, biodiversity and water conservation."
+    )
+
+    st.subheader("🚀 Explore Our Features")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.info("♻️ Waste Recognition\n\nUpload a waste photo and get disposal guidance.")
+        st.info("🌱 Carbon Calculator\n\nEstimate travel-related emissions.")
+
+    with col2:
+        st.info("🤖 Eco Assistant\n\nExplore prepared environmental answers.")
+        st.info("💧 Water Conservation\n\nCalculate estimated water savings.")
+
+    st.subheader("🎯 Our Environmental Goals")
 
     col1, col2, col3 = st.columns(3)
-    col1.metric("Main Goal", "Green Planet")
-    col2.metric("Features", "6")
-    col3.metric("Platform", "Eco AI")
 
-    st.success("Small actions can create a big difference!")
-    st.info("Explore the menu to discover all six features.")
+    col1.metric("Focus", "Waste")
+    col2.metric("Focus", "Water")
+    col3.metric("Focus", "Biodiversity")
+
+    st.success(
+        "Small actions can contribute to a healthier planet. "
+        "Explore the tools using the sidebar."
+    )
+
+    st.caption(
+        "EcoSphere AI is an educational prototype. "
+        "Its calculators use illustrative estimates."
+    )
 
 
 elif page == "AI Eco Assistant":
